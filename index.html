@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سمانا</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#0c0f26}
+body{min-height:100vh;background:linear-gradient(#0c0f26,#27134a 60%,#5c2a62);color:#fff;font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,serif;text-align:center;overflow-x:hidden}
+.h{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#lock,#sky{padding:36px 20px 50px;max-width:440px;margin:auto}
+#sky{display:none}
+#o:checked~#lock{display:none}
+#o:checked~#sky{display:block}
+h1{font-weight:400;font-size:29px;line-height:1.6}
+.moon{font-size:72px;margin:24px 0}
+#pass{display:block;margin:0 auto 14px;width:220px;padding:12px;border-radius:30px;border:2px solid #f6c667;font-size:17px;text-align:center;background:#fff;color:#222}
+.btn{display:inline-block;background:#f6c667;color:#2a1440;padding:11px 28px;border-radius:30px;font-size:17px;cursor:pointer;margin:4px}
+#go{display:none}
+#pass:valid~#go{display:inline-block}
+.hint{opacity:.7;margin-top:8px}
+#pass:valid~.hint{display:none}
+.map{position:relative;width:100%;max-width:360px;margin:12px auto 0;direction:ltr;aspect-ratio:360/295}
+.map svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.5s}
+.map label{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;font-size:32px;line-height:48px;color:#5d5880;cursor:pointer}
+.msgs p,.count span,#end,#final{display:none}
+.msgs{font-size:19px;line-height:1.8;margin-top:14px;min-height:70px}
+.count{opacity:.8;margin-top:6px}
+.count .s0{display:inline}
+#end h2{font-weight:400;font-size:25px;line-height:1.7;margin:8px 0}
+#final{font-size:25px;line-height:1.8;margin-top:14px}
+#yes:checked~#sky #answers{display:none}
+#yes:checked~#sky #final{display:block}
+.rain{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-40px;font-style:normal;animation:fall 4s linear forwards}
+#yes:checked~.rain{display:block}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.c:checked~.count .s0{display:none}
+.c:checked~.count .s1{display:inline}
+.c:checked~.msgs .m1{display:block}
+.c:checked~.c:checked~.count .s1{display:none}
+.c:checked~.c:checked~.msgs .m1{display:none}
+#c1:checked~.map label[for=c1]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.count .s2{display:inline}
+.c:checked~.c:checked~.msgs .m2{display:block}
+.c:checked~.c:checked~.c:checked~.count .s2{display:none}
+.c:checked~.c:checked~.c:checked~.msgs .m2{display:none}
+#c2:checked~.map label[for=c2]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.count .s3{display:inline}
+.c:checked~.c:checked~.c:checked~.msgs .m3{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.count .s3{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m3{display:none}
+#c3:checked~.map label[for=c3]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.count .s4{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m4{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s4{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m4{display:none}
+#c4:checked~.map label[for=c4]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s5{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m5{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s5{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m5{display:none}
+#c5:checked~.map label[for=c5]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s6{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m6{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s6{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m6{display:none}
+#c6:checked~.map label[for=c6]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s7{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m7{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s7{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m7{display:none}
+#c7:checked~.map label[for=c7]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s8{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m8{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s8{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m8{display:none}
+#c8:checked~.map label[for=c8]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s9{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m9{display:block}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s9{display:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m9{display:none}
+#c9:checked~.map label[for=c9]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.count .s10{display:inline}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.msgs .m10{display:block}
+#c10:checked~.map label[for=c10]{color:#f6c667;text-shadow:0 0 10px #f6c667;pointer-events:none}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.map svg{opacity:1}
+.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~.c:checked~#end{display:block}
+</style></head><body>
+<input type="checkbox" class="h" id="o"><input type="checkbox" class="h" id="yes">
+<div id="lock">
+<h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
+<div class="moon">🌙</div>
+<input id="pass" type="text" inputmode="numeric" required pattern="2027|٢٠٢٧" placeholder="الباسورد" autocomplete="off">
+<label class="btn" id="go" for="o">افتحي السما</label>
+<p class="hint">اكتبي الباسورد يا بطتي</p>
+</div>
+<div id="sky">
+<h1>نوّري نجومنا</h1>
+<input type="checkbox" class="h c" id="c1"><input type="checkbox" class="h c" id="c2"><input type="checkbox" class="h c" id="c3"><input type="checkbox" class="h c" id="c4"><input type="checkbox" class="h c" id="c5"><input type="checkbox" class="h c" id="c6"><input type="checkbox" class="h c" id="c7"><input type="checkbox" class="h c" id="c8"><input type="checkbox" class="h c" id="c9"><input type="checkbox" class="h c" id="c10">
+<p class="count"><span class="s0">دوسي على أي نجمة ✨</span><span class="s1">1 من 10</span><span class="s2">2 من 10</span><span class="s3">3 من 10</span><span class="s4">4 من 10</span><span class="s5">5 من 10</span><span class="s6">6 من 10</span><span class="s7">7 من 10</span><span class="s8">8 من 10</span><span class="s9">9 من 10</span><span class="s10">10 من 10</span></p>
+<div class="map"><svg viewBox="0 0 360 295"><polygon points="180,80 228,28 292,36 325,100 268,188 180,272 92,188 35,100 68,36 132,28" fill="#8a1c45" fill-opacity=".7" stroke="#f6c667" stroke-width="1.5"/></svg><label for="c1" style="left:50.00%;top:27.12%">★</label><label for="c2" style="left:63.33%;top:9.49%">★</label><label for="c3" style="left:81.11%;top:12.20%">★</label><label for="c4" style="left:90.28%;top:33.90%">★</label><label for="c5" style="left:74.44%;top:63.73%">★</label><label for="c6" style="left:50.00%;top:92.20%">★</label><label for="c7" style="left:25.56%;top:63.73%">★</label><label for="c8" style="left:9.72%;top:33.90%">★</label><label for="c9" style="left:18.89%;top:12.20%">★</label><label for="c10" style="left:36.67%;top:9.49%">★</label></div>
+<div class="msgs"><p class="m1">من يوم ما عرفتك وأنا يومي بقى له طعم تاني</p><p class="m2">ضحكتك لوحدها كفاية تعدّل مودي</p><p class="m3">بحب طريقتك وإنتي بتحكيلي أي حاجة حتى لو صغيرة</p><p class="m4">إنتي أول حد بيجي في بالي لما يحصلي حاجة حلوة</p><p class="m5">معاكي بكون على طبيعتي من غير أي تمثيل</p><p class="m6">حتى زعلك ليه غلاوة عندي</p><p class="m7">وجودك بيهوّن عليا أي ضغط</p><p class="m8">مهما اتخانقنا، إنتي برضه حبيبتي</p><p class="m9">لسه عايز أعيش معاكي حكايات كتير</p><p class="m10">ولو رجع بيا الزمن، هدوّر عليكي من الأول</p></div>
+<div id="end">
+<h2 style="color:#f6c667;font-size:28px">بحبك يا حنين<br>يا بنت عم السيد ❤️</h2>
+<h2>وسط كل نجوم السما،<br>قلبي اختارك إنتي ❤️</h2>
+<p>تكمّلي معايا 2027؟</p>
+<div id="answers" style="margin-top:12px"><label class="btn" for="yes">أكيد</label><label class="btn" for="yes">طبعًا</label></div>
+<p id="final">كل سنة وإنتي حبيبتي ❤️</p>
+</div>
+</div>
+<div class="rain"><i style="left:0%;font-size:15px;animation-delay:0.0s">❤️</i><i style="left:37%;font-size:22px;animation-delay:1.3s">💛</i><i style="left:74%;font-size:29px;animation-delay:0.1s">✨</i><i style="left:16%;font-size:18px;animation-delay:1.4s">❤️</i><i style="left:53%;font-size:25px;animation-delay:0.2s">💛</i><i style="left:90%;font-size:32px;animation-delay:1.5s">✨</i><i style="left:32%;font-size:21px;animation-delay:0.3s">❤️</i><i style="left:69%;font-size:28px;animation-delay:1.6s">💛</i><i style="left:11%;font-size:17px;animation-delay:0.4s">✨</i><i style="left:48%;font-size:24px;animation-delay:1.7s">❤️</i><i style="left:85%;font-size:31px;animation-delay:0.5s">💛</i><i style="left:27%;font-size:20px;animation-delay:1.8s">✨</i><i style="left:64%;font-size:27px;animation-delay:0.6s">❤️</i><i style="left:6%;font-size:16px;animation-delay:1.9s">💛</i><i style="left:43%;font-size:23px;animation-delay:0.7s">✨</i><i style="left:80%;font-size:30px;animation-delay:2.0s">❤️</i><i style="left:22%;font-size:19px;animation-delay:0.8s">💛</i><i style="left:59%;font-size:26px;animation-delay:2.1s">✨</i><i style="left:1%;font-size:15px;animation-delay:0.9s">❤️</i><i style="left:38%;font-size:22px;animation-delay:2.2s">💛</i><i style="left:75%;font-size:29px;animation-delay:1.0s">✨</i><i style="left:17%;font-size:18px;animation-delay:2.3s">❤️</i><i style="left:54%;font-size:25px;animation-delay:1.1s">💛</i><i style="left:91%;font-size:32px;animation-delay:2.4s">✨</i><i style="left:33%;font-size:21px;animation-delay:1.2s">❤️</i><i style="left:70%;font-size:28px;animation-delay:0.0s">💛</i><i style="left:12%;font-size:17px;animation-delay:1.3s">✨</i><i style="left:49%;font-size:24px;animation-delay:0.1s">❤️</i><i style="left:86%;font-size:31px;animation-delay:1.4s">💛</i><i style="left:28%;font-size:20px;animation-delay:0.2s">✨</i><i style="left:65%;font-size:27px;animation-delay:1.5s">❤️</i><i style="left:7%;font-size:16px;animation-delay:0.3s">💛</i><i style="left:44%;font-size:23px;animation-delay:1.6s">✨</i><i style="left:81%;font-size:30px;animation-delay:0.4s">❤️</i><i style="left:23%;font-size:19px;animation-delay:1.7s">💛</i><i style="left:60%;font-size:26px;animation-delay:0.5s">✨</i><i style="left:2%;font-size:15px;animation-delay:1.8s">❤️</i><i style="left:39%;font-size:22px;animation-delay:0.6s">💛</i><i style="left:76%;font-size:29px;animation-delay:1.9s">✨</i><i style="left:18%;font-size:18px;animation-delay:0.7s">❤️</i></div>
+</body></html>
